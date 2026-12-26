@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "note": "Familias de activos. Nombres INCI en minúsculas; 'patterns' son expresiones regulares sobre el nombre normalizado. Pendiente: normalizar contra el volcado de CosIng (fase 0). La asignación de ingredientes a familias es [Inferencia] salvo que se indique fuente.",
+  "families": {
+    "retinoid": {
+      "label": "Retinoides (vitamina A)",
+      "names": ["retinol", "retinal", "retinaldehyde", "retinyl palmitate", "retinyl acetate", "retinyl retinoate", "retinyl propionate", "hydroxypinacolone retinoate", "adapalene", "tretinoin"],
+      "exfoliant": false
+    },
+    "benzoyl_peroxide": {
+      "label": "Peróxido de benzoilo",
+      "names": ["benzoyl peroxide"]
+    },
+    "aha": {
+      "label": "Alfahidroxiácidos (AHA)",
+      "names": ["glycolic acid", "lactic acid", "mandelic acid", "tartaric acid"],
+      "exfoliant": true,
+      "comment": "Ácido cítrico y málico se excluyen porque suelen actuar como reguladores de pH [Inferencia]."
+    },
+    "bha": {
+      "label": "Betahidroxiácido (ácido salicílico)",
+      "names": ["salicylic acid"],
+      "exfoliant": true
+    },
+    "pha": {
+      "label": "Polihidroxiácidos (PHA)",
+      "names": ["gluconolactone", "lactobionic acid"],
+      "exfoliant": true
+    },
+    "vitamin_c_laa": {
+      "label": "Vitamina C pura (ácido ascórbico)",
+      "names": ["ascorbic acid"]
+    },
+    "vitamin_c_derivative": {
+      "label": "Derivados de vitamina C",
+      "names": ["sodium ascorbyl phosphate", "magnesium ascorbyl phosphate", "ascorbyl glucoside", "3-o-ethyl ascorbic acid", "ethyl ascorbic acid", "tetrahexyldecyl ascorbate", "ascorbyl tetraisopalmitate"]
+    },
+    "copper_peptide": {
+      "label": "Péptidos de cobre",
+      "names": ["copper tripeptide-1"]
+    },
+    "peptide": {
+      "label": "Péptidos",
+      "patterns": ["^(palmitoyl |acetyl |myristoyl )?(di|tri|tetra|penta|hexa|hepta|octa|nona|oligo)?peptide-\\d+"],
+      "comment": "Excluye péptidos de cobre, que tienen familia propia."
+    },
+    "niacinamide": {
+      "label": "Niacinamida",
+      "names": ["niacinamide"]
+    },
+    "azelaic_acid": {
+      "label": "Ácido azelaico",
+      "names": ["azelaic acid", "potassium azeloyl diglycinate"]
+    },
+    "brightening": {
+      "label": "Activos para tono uniforme",
+      "names": ["tranexamic acid", "alpha-arbutin", "glycyrrhiza glabra root extract", "4-butylresorcinol"]
+    },
+    "humectant": {
+      "label": "Humectantes",
+      "names": ["glycerin", "sodium hyaluronate", "hyaluronic acid", "hydrolyzed hyaluronic acid", "sodium hyaluronate crosspolymer", "urea", "sodium pca", "betaine"]
+    },
+    "ceramide": {
+      "label": "Ceramidas y lípidos de barrera",
+      "names": ["cholesterol", "phytosphingosine"],
+      "patterns": ["^ceramide( [a-z]+)?$"]
+    },
+    "soothing": {
+      "label": "Calmantes",
+      "names": ["panthenol", "allantoin", "centella asiatica extract", "madecassoside", "asiaticoside", "bisabolol", "beta-glucan", "avena sativa kernel extract"]
+    },
+    "antioxidant": {
+      "label": "Antioxidantes",
+      "names": ["tocopherol", "ferulic acid", "resveratrol"]
+    },
+    "bakuchiol": {
+      "label": "Bakuchiol",
+      "names": ["bakuchiol"]
+    },
+    "sebum_balance": {
+      "label": "Equilibrio de sebo",
+      "names": ["zinc pca"]
+    },
+    "uv_filter": {
+      "label": "Filtros UV",
+      "names": ["zinc oxide", "titanium dioxide", "ethylhexyl methoxycinnamate", "butyl methoxydibenzoylmethane", "bis-ethylhexyloxyphenol methoxyphenyl triazine", "ethylhexyl triazone", "diethylamino hydroxybenzoyl hexyl benzoate", "octocrylene", "homosalate", "ethylhexyl salicylate", "methylene bis-benzotriazolyl tetramethylbutylphenol", "drometrizole trisiloxane", "terephthalylidene dicamphor sulfonic acid", "phenylbenzimidazole sulfonic acid", "tris-biphenyl triazine", "methoxypropylamino cyclohexenylidene ethoxyethylcyanoacetate", "diethylhexyl butamido triazone"]
+    },
+    "fragrance": {
+      "label": "Perfume y alérgenos de fragancia",
+      "names": ["parfum", "fragrance", "linalool", "limonene", "citronellol", "geraniol", "citral", "eugenol", "coumarin", "hexyl cinnamal", "benzyl alcohol", "benzyl salicylate", "benzyl benzoate", "cinnamal", "farnesol", "isoeugenol", "alpha-isomethyl ionone"]
+    },
+    "denat_alcohol": {
+      "label": "Alcohol desnaturalizado",
+      "names": ["alcohol denat", "alcohol", "sd alcohol 40", "ethanol"]
+    }
+  }
+}

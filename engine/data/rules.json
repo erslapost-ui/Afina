@@ -1,0 +1,329 @@
+{
+  "version": 2,
+  "note": "Reglas del motor. Los conflictos son simétricos: se disparan si el producto tiene una familia de 'a' y la rutina, en la misma sesión, una de 'b', o al revés. evidence_level 'inferencia' = sin fuente; no publicar sin revisión.",
+  "rules": [
+    {
+      "id": "conf-bpo-retinoid-same-session",
+      "version": 2,
+      "type": "conflict",
+      "when": {
+        "a": [
+          "benzoyl_peroxide"
+        ],
+        "b": [
+          "retinoid"
+        ]
+      },
+      "exceptions": [
+        "adapalene"
+      ],
+      "effect": {
+        "component": "C",
+        "value": 2.5
+      },
+      "explanation_user": "El peróxido de benzoilo degrada la tretinoína en presencia de luz; con otros retinoides es probable el mismo efecto.",
+      "suggestion": "Usa el peróxido por la mañana y el retinoide por la noche.",
+      "evidence": [
+        {
+          "title": "Br J Dermatol 1998 — estabilidad de adapaleno y tretinoína con peróxido de benzoilo",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9990414/"
+        },
+        {
+          "title": "Well+Good — dermatólogos sobre combinaciones",
+          "url": "https://www.wellandgood.com/skin-care-ingredients-not-to-mix"
+        }
+      ],
+      "evidence_level": "fuente",
+      "grade": "A",
+      "summary": "La luz y el peróxido degradan la tretinoína en más de un 50% en unas 2 horas (95% en 24 h).",
+      "ref": "Br J Dermatol 1998",
+      "gradeIf": {
+        "ingredients": [
+          "tretinoin"
+        ],
+        "otherwise": {
+          "grade": "B",
+          "summary": "El estudio midió la tretinoína: con peróxido y luz se degrada más de un 50% en unas 2 horas. Con otros retinoides es químicamente probable, pero no está medido."
+        }
+      }
+    },
+    {
+      "id": "conf-retinoid-hydroxyacid-same-session",
+      "version": 2,
+      "type": "conflict",
+      "when": {
+        "a": [
+          "retinoid"
+        ],
+        "b": [
+          "aha",
+          "bha"
+        ]
+      },
+      "effect": {
+        "component": "C",
+        "value": 1.5
+      },
+      "explanation_user": "Retinoides y ácidos exfoliantes en la misma sesión aumentan la probabilidad de tirantez y descamación.",
+      "suggestion": "Altérnalos en noches distintas.",
+      "evidence": [
+        {
+          "title": "Well+Good — dermatólogos sobre combinaciones",
+          "url": "https://www.wellandgood.com/skin-care-ingredients-not-to-mix"
+        },
+        {
+          "title": "British Skin Foundation — combinaciones que no mezclar",
+          "url": "https://www.britishskinfoundation.org.uk/Blog/which-pharmaceutical-skincare-you-shouldnt-mix-and-why"
+        }
+      ],
+      "evidence_level": "fuente",
+      "grade": "C",
+      "summary": "Los dermatólogos desaconsejan superponerlos por la irritación acumulada. No hay ensayo que mida la combinación de dos productos.",
+      "ref": "Consenso de dermatólogos"
+    },
+    {
+      "id": "conf-vitc-hydroxyacid-same-session",
+      "version": 2,
+      "type": "conflict",
+      "when": {
+        "a": [
+          "vitamin_c_laa"
+        ],
+        "b": [
+          "aha",
+          "bha"
+        ]
+      },
+      "effect": {
+        "component": "C",
+        "value": 1
+      },
+      "explanation_user": "La vitamina C pura junto a ácidos exfoliantes puede resultar irritante.",
+      "suggestion": "Vitamina C por la mañana y ácidos por la noche.",
+      "evidence": [
+        {
+          "title": "Well+Good — dermatólogos sobre combinaciones",
+          "url": "https://www.wellandgood.com/skin-care-ingredients-not-to-mix"
+        },
+        {
+          "title": "SkincareDB — interacciones de ingredientes",
+          "url": "https://matrix-db-skincare.pages.dev/guides/ingredient-interactions/"
+        }
+      ],
+      "evidence_level": "fuente",
+      "grade": "C",
+      "summary": "Ambos funcionan a pH ácido y los dermatólogos advierten de irritación. No hay ensayo que mida la superposición.",
+      "ref": "Consenso de dermatólogos"
+    },
+    {
+      "id": "conf-vitc-copper-same-session",
+      "version": 2,
+      "type": "conflict",
+      "when": {
+        "a": [
+          "vitamin_c_laa"
+        ],
+        "b": [
+          "copper_peptide"
+        ]
+      },
+      "effect": {
+        "component": "C",
+        "value": 1
+      },
+      "explanation_user": "Los péptidos de cobre pueden oxidar la vitamina C pura y reducir su efecto antioxidante.",
+      "suggestion": "Sepáralos entre mañana y noche o en días alternos.",
+      "evidence": [
+        {
+          "title": "Dalton Trans. 1997 — oxidación del ácido ascórbico catalizada por cobre(II)",
+          "url": "https://pubs.rsc.org/en/content/articlehtml/1997/dt/a701574g"
+        },
+        {
+          "title": "Well+Good — dermatólogos sobre combinaciones",
+          "url": "https://www.wellandgood.com/skin-care-ingredients-not-to-mix"
+        }
+      ],
+      "evidence_level": "fuente",
+      "grade": "B",
+      "summary": "En solución, el cobre acelera la oxidación del ácido ascórbico. No hay ensayo con productos cosméticos.",
+      "ref": "Dalton Trans. 1997"
+    },
+    {
+      "id": "conf-vitc-bpo-same-session",
+      "version": 2,
+      "type": "conflict",
+      "when": {
+        "a": [
+          "vitamin_c_laa"
+        ],
+        "b": [
+          "benzoyl_peroxide"
+        ]
+      },
+      "effect": {
+        "component": "C",
+        "value": 1.5
+      },
+      "explanation_user": "El peróxido de benzoilo puede degradar la vitamina C pura si se aplican a la vez.",
+      "suggestion": "Úsalos en momentos distintos del día.",
+      "evidence": [
+        {
+          "title": "British Skin Foundation — combinaciones que no mezclar",
+          "url": "https://www.britishskinfoundation.org.uk/Blog/which-pharmaceutical-skincare-you-shouldnt-mix-and-why"
+        }
+      ],
+      "evidence_level": "fuente",
+      "grade": "B",
+      "summary": "El peróxido es oxidante y el ácido ascórbico se oxida con facilidad. Es química plausible, sin ensayo que lo mida en la piel.",
+      "ref": "British Skin Foundation"
+    },
+    {
+      "id": "prof-fragrance-sensitive",
+      "version": 1,
+      "type": "profile",
+      "when": {
+        "product_has_any": [
+          "fragrance"
+        ],
+        "profile": {
+          "sensitive": true
+        }
+      },
+      "effect": {
+        "component": "P",
+        "value": 0.75
+      },
+      "explanation_user": "Contiene perfume o alérgenos de fragancia y has indicado piel sensible.",
+      "suggestion": "Si lo pruebas, hazlo primero en una zona pequeña.",
+      "evidence": [],
+      "evidence_level": "inferencia",
+      "grade": "D"
+    },
+    {
+      "id": "prof-alcohol-high-sensitive-or-dry",
+      "version": 1,
+      "type": "profile",
+      "when": {
+        "product_has_any": [
+          "denat_alcohol"
+        ],
+        "position_max": 4,
+        "profile_any": {
+          "sensitive": true,
+          "skinType": [
+            "dry"
+          ]
+        }
+      },
+      "effect": {
+        "component": "P",
+        "value": 0.75
+      },
+      "explanation_user": "El alcohol aparece entre los primeros ingredientes y has indicado piel sensible o seca.",
+      "suggestion": "Valora una alternativa sin alcohol entre los primeros ingredientes.",
+      "evidence": [],
+      "evidence_level": "inferencia",
+      "grade": "D"
+    },
+    {
+      "id": "prof-user-avoid-list",
+      "version": 1,
+      "type": "profile",
+      "when": {
+        "user_avoid_list": true
+      },
+      "effect": {
+        "component": "P",
+        "value": 2
+      },
+      "explanation_user": "Contiene un ingrediente que has marcado para evitar.",
+      "suggestion": "Revisa tu lista de ingredientes a evitar.",
+      "evidence": [
+        {
+          "title": "Preferencia declarada por la usuaria",
+          "url": "app://profile/avoid-list"
+        }
+      ],
+      "evidence_level": "fuente",
+      "grade": "A"
+    },
+    {
+      "id": "load-exfoliation-frequency",
+      "version": 1,
+      "type": "load",
+      "when": {
+        "kind": "exfoliation_sessions_per_week",
+        "max_default": 3,
+        "max_sensitive": 2
+      },
+      "effect": {
+        "component": "D",
+        "value": 1
+      },
+      "explanation_user": "Con este producto superarías las sesiones de exfoliación semanales recomendadas para tu perfil.",
+      "suggestion": "Reduce los días de uso o sustituye otro exfoliante.",
+      "evidence": [
+        {
+          "title": "SkincareDB — un método de exfoliación por sesión",
+          "url": "https://matrix-db-skincare.pages.dev/guides/ingredient-interactions/"
+        }
+      ],
+      "evidence_level": "inferencia",
+      "comment": "La fuente respalda no superponer exfoliantes; el umbral semanal (3, o 2 en piel sensible) es [Inferencia].",
+      "grade": "D"
+    },
+    {
+      "id": "load-duplicate-active",
+      "version": 1,
+      "type": "load",
+      "when": {
+        "kind": "duplicate_active_same_session",
+        "families": [
+          "retinoid",
+          "vitamin_c_laa",
+          "aha",
+          "bha",
+          "azelaic_acid",
+          "benzoyl_peroxide"
+        ]
+      },
+      "effect": {
+        "component": "D",
+        "value": 0.5,
+        "per_match": true
+      },
+      "explanation_user": "Tu rutina ya incluye este tipo de activo en la misma sesión.",
+      "suggestion": "Úsalo en lugar del otro, no además.",
+      "evidence": [],
+      "evidence_level": "inferencia",
+      "grade": "D"
+    },
+    {
+      "id": "cap-prescribed-treatment",
+      "version": 1,
+      "type": "hard_cap",
+      "when": {
+        "kind": "conflict_or_duplicate_with_prescribed"
+      },
+      "effect": {
+        "max_score": 3
+      },
+      "explanation_user": "Puede interferir con un producto que te ha indicado un profesional.",
+      "suggestion": "Consulta a quien te lo indicó antes de combinarlos.",
+      "evidence": [
+        {
+          "title": "Criterio de prudencia del producto",
+          "url": "app://methodology/prescribed"
+        }
+      ],
+      "evidence_level": "inferencia",
+      "grade": "D"
+    }
+  ],
+  "grades": {
+    "A": "Estudio en humanos o con productos comerciales que mide la interacción",
+    "B": "Química de laboratorio: plausible, no medido en piel",
+    "C": "Consenso de profesionales sin ensayo que lo mida",
+    "D": "Inferencia del equipo, pendiente de revisión"
+  }
+}

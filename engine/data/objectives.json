@@ -1,0 +1,245 @@
+{
+  "version": 2,
+  "note": "Catálogo cerrado de objetivos cosméticos. Cada familia lleva grado de evidencia (A estudio en humanos, C consenso, D inferencia) que pondera su aporte. Ningún objetivo nombra una afección médica.",
+  "maxActiveObjectives": 3,
+  "priorityWeights": {
+    "1": 1.5,
+    "2": 1.2,
+    "3": 1
+  },
+  "positionFactors": [
+    {
+      "maxIndex": 4,
+      "factor": 1
+    },
+    {
+      "maxIndex": 9,
+      "factor": 0.7
+    },
+    {
+      "maxIndex": 19,
+      "factor": 0.4
+    },
+    {
+      "maxIndex": 9999,
+      "factor": 0.2
+    }
+  ],
+  "objectives": {
+    "hydration": {
+      "label": "Hidratación",
+      "families": [
+        "humectant",
+        "ceramide"
+      ],
+      "grades": {
+        "humectant": "A",
+        "ceramide": "C"
+      },
+      "evidence": {
+        "humectant": "https://nutrition-evidence.com/article/115932/glycerol-and-the-skin-holistic-approach-to-its-origin-and-functions",
+        "ceramide": "https://read.qxmd.com/read/37151263/the-efficacy-of-moisturisers-containing-ceramide-compared-with-other-moisturisers-in-the-management-of-atopic-dermatitis-a-systematic-literature-review-and-meta-analysis"
+      }
+    },
+    "barrier": {
+      "label": "Barrera cutánea",
+      "families": [
+        "ceramide",
+        "niacinamide",
+        "soothing"
+      ],
+      "grades": {
+        "ceramide": "C",
+        "niacinamide": "C",
+        "soothing": "C"
+      },
+      "evidence": {
+        "ceramide": "https://read.qxmd.com/read/37151263/the-efficacy-of-moisturisers-containing-ceramide-compared-with-other-moisturisers-in-the-management-of-atopic-dermatitis-a-systematic-literature-review-and-meta-analysis"
+      }
+    },
+    "radiance": {
+      "label": "Luminosidad",
+      "families": [
+        "vitamin_c_laa",
+        "aha",
+        "niacinamide",
+        "vitamin_c_derivative"
+      ],
+      "grades": {
+        "vitamin_c_laa": "A",
+        "aha": "A",
+        "niacinamide": "C",
+        "vitamin_c_derivative": "D"
+      },
+      "evidence": {
+        "vitamin_c_laa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/",
+        "aha": "https://www.epistemonikos.org/en/documents/dc8e58dbb4f04fe6d28f52433db9de4e91e18b3f",
+        "vitamin_c_derivative": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/"
+      }
+    },
+    "even_tone": {
+      "label": "Tono uniforme y manchas",
+      "families": [
+        "niacinamide",
+        "vitamin_c_laa",
+        "azelaic_acid",
+        "brightening",
+        "retinoid",
+        "vitamin_c_derivative"
+      ],
+      "grades": {
+        "niacinamide": "A",
+        "vitamin_c_laa": "A",
+        "azelaic_acid": "A",
+        "brightening": "C",
+        "retinoid": "C",
+        "vitamin_c_derivative": "D"
+      },
+      "evidence": {
+        "niacinamide": "https://www.curehunter.com/public/pubmed12100180.do",
+        "vitamin_c_laa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/",
+        "azelaic_acid": "https://jddonline.com/articles/dermatology/S1545961615P0964X",
+        "brightening": "https://pubmed.ncbi.nlm.nih.gov/36597522/",
+        "vitamin_c_derivative": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/"
+      }
+    },
+    "texture": {
+      "label": "Textura",
+      "families": [
+        "aha",
+        "bha",
+        "retinoid",
+        "pha"
+      ],
+      "grades": {
+        "aha": "A",
+        "bha": "C",
+        "retinoid": "C",
+        "pha": "D"
+      },
+      "evidence": {
+        "aha": "https://www.epistemonikos.org/en/documents/dc8e58dbb4f04fe6d28f52433db9de4e91e18b3f"
+      }
+    },
+    "pores": {
+      "label": "Poros visibles",
+      "families": [
+        "bha",
+        "niacinamide",
+        "retinoid"
+      ],
+      "grades": {
+        "bha": "C",
+        "niacinamide": "C",
+        "retinoid": "C"
+      },
+      "evidence": {
+        "bha": "https://pubmed.ncbi.nlm.nih.gov/1535287/"
+      }
+    },
+    "shine": {
+      "label": "Brillo",
+      "families": [
+        "niacinamide",
+        "bha",
+        "sebum_balance"
+      ],
+      "grades": {
+        "niacinamide": "A",
+        "bha": "C",
+        "sebum_balance": "D"
+      },
+      "evidence": {
+        "niacinamide": "https://nutrition-evidence.com/article/87463/the-effect-of-2-niacinamide-on-facial-sebum-production"
+      }
+    },
+    "mild_blemishes": {
+      "label": "Imperfecciones leves",
+      "families": [
+        "bha",
+        "azelaic_acid",
+        "niacinamide"
+      ],
+      "grades": {
+        "bha": "A",
+        "azelaic_acid": "C",
+        "niacinamide": "C"
+      },
+      "evidence": {
+        "bha": "https://pubmed.ncbi.nlm.nih.gov/1535287/",
+        "azelaic_acid": "https://jddonline.com/articles/dermatology/S1545961615P0964X"
+      }
+    },
+    "visible_redness": {
+      "label": "Rojeces visibles",
+      "families": [
+        "soothing",
+        "azelaic_acid",
+        "niacinamide"
+      ],
+      "grades": {
+        "soothing": "C",
+        "azelaic_acid": "C",
+        "niacinamide": "C"
+      },
+      "evidence": {
+        "azelaic_acid": "https://jddonline.com/articles/dermatology/S1545961615P0964X"
+      }
+    },
+    "firmness": {
+      "label": "Firmeza y líneas finas",
+      "families": [
+        "retinoid",
+        "bakuchiol",
+        "vitamin_c_laa",
+        "peptide",
+        "copper_peptide"
+      ],
+      "grades": {
+        "retinoid": "A",
+        "bakuchiol": "A",
+        "vitamin_c_laa": "A",
+        "peptide": "D",
+        "copper_peptide": "D"
+      },
+      "evidence": {
+        "retinoid": "https://pure.johnshopkins.edu/en/publications/improvement-of-naturally-aged-skin-with-vitamin-a-retinol-4/",
+        "bakuchiol": "https://pubmed.ncbi.nlm.nih.gov/29947134/",
+        "vitamin_c_laa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605218/"
+      }
+    },
+    "daily_sun": {
+      "label": "Fotoprotección diaria",
+      "families": [
+        "uv_filter"
+      ],
+      "grades": {
+        "uv_filter": "A"
+      },
+      "evidence": {}
+    },
+    "maintenance": {
+      "label": "Mantenimiento",
+      "families": [
+        "humectant",
+        "uv_filter",
+        "ceramide"
+      ],
+      "grades": {
+        "humectant": "A",
+        "uv_filter": "A",
+        "ceramide": "C"
+      },
+      "evidence": {
+        "humectant": "https://nutrition-evidence.com/article/115932/glycerol-and-the-skin-holistic-approach-to-its-origin-and-functions",
+        "ceramide": "https://read.qxmd.com/read/37151263/the-efficacy-of-moisturisers-containing-ceramide-compared-with-other-moisturisers-in-the-management-of-atopic-dermatitis-a-systematic-literature-review-and-meta-analysis"
+      }
+    }
+  },
+  "gradeFactors": {
+    "A": 1,
+    "B": 0.9,
+    "C": 0.8,
+    "D": 0.6
+  }
+}

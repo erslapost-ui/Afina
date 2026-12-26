@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "note": "Combinaciones que el motor no penaliza y que la app explica cuando aparecen en la rutina.",
+  "myths": [
+    {
+      "id": "myth-niacinamide-vitc",
+      "when": {
+        "a": [
+          "niacinamide"
+        ],
+        "b": [
+          "vitamin_c_laa",
+          "vitamin_c_derivative"
+        ],
+        "relation": "same_session_or_product"
+      },
+      "title": "Mito Resuelto: Puedes usar Niacinamida con Vitamina C de forma segura",
+      "body": "El mito viene de 1944: en agua, las dos forman un complejo amarillo. No hay datos de pérdida de actividad a concentraciones cosméticas; lo único medido es que la niacinamida acelera la degradación de la vitamina C bajo luz UV en solución, algo que resuelve la formulación y el envase.",
+      "grade": "C",
+      "evidence": [
+        {
+          "title": "Vegalab — niacinamida y vitamina C (referencias de 1944, 1963 y 2018)",
+          "url": "https://www.vegalab.com/beauty-science/knowledge/myths/niacinamide-vitamin-c"
+        }
+      ]
+    },
+    {
+      "id": "myth-retinoid-vitc-split",
+      "when": {
+        "a": [
+          "retinoid"
+        ],
+        "b": [
+          "vitamin_c_laa",
+          "vitamin_c_derivative"
+        ],
+        "relation": "different_slots"
+      },
+      "title": "Mito resuelto: retinoide por la noche y vitamina C por la mañana no se anulan",
+      "body": "Si no coinciden en la piel al mismo tiempo, no hay un mecanismo por el que uno reste eficacia al otro.",
+      "grade": "C",
+      "evidence": [
+        {
+          "title": "SkincareDB — interacciones de ingredientes",
+          "url": "https://matrix-db-skincare.pages.dev/guides/ingredient-interactions/"
+        }
+      ]
+    }
+  ]
+}
