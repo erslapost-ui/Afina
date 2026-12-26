@@ -26,6 +26,8 @@ Lo marcado **[No verificado]** no se ha podido probar desde la sesión en la que
 2. Sube la carpeta al repositorio. Con terminal:
    ```bash
    cd afina-skin
+   git init && git add . && git commit -m "afina skin 0.9.0"
+   git branch -M main
    git remote add origin https://github.com/TU-USUARIO/afina-skin.git
    git push -u origin main
    ```
