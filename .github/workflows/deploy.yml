@@ -24,12 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Motor: instalar y pasar las pruebas
+      - name: "Motor: instalar y pasar las pruebas"
         working-directory: engine
         run: |
           npm ci
           npm test
-      - name: App: instalar, comprobar tipos y compilar
+      - name: "App: instalar, comprobar tipos y compilar"
         working-directory: app
         run: |
           npm ci
