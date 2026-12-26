@@ -1,5 +1,5 @@
 node_modules/
 app/dist/
 app/dist-artifact/
-qa/*.y4m
-qa/shots/
+.DS_Store
+*.log

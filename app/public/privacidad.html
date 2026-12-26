@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad · afina skin</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { --bg: #F5EFE6; --card: #FAF7F2; --ink: #383B38; --muted: #626662; --line: rgba(56,59,56,.14); --accent: #3F5E3A; --warn: #F5E7CC; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1C1E1C; --card: #252825; --ink: #EEEBE5; --muted: #B4B8B2; --line: rgba(238,235,229,.14); --accent: #B9CBB6; --warn: #3A2F18; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
+  h1 { font-size: 2rem; margin: 0 0 6px; } h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+  p, li { max-width: 68ch; } .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--card); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .pending { background: var(--warn); padding: 2px 6px; border-radius: 6px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Política de privacidad</h1>
+  <p class="muted">afina skin · versión web · última actualización: 26 de diciembre de 2026</p>
+
+  <h2>En resumen</h2>
+  <ul>
+    <li>No hay cuenta ni registro. No pedimos nombre, correo ni teléfono.</li>
+    <li>Tu armario, tu rutina, tu progreso y tus fotos se guardan solo en tu dispositivo, dentro del navegador.</li>
+    <li>No usamos analítica, publicidad ni cookies de seguimiento.</li>
+    <li>Cuando escaneas un código de barras, ese número se consulta en Open Beauty Facts para traer los datos del producto.</li>
+  </ul>
+
+  <h2>Quién es responsable</h2>
+  <p><span class="pending">[PENDIENTE: nombre o razón social, NIF y correo de contacto]</span></p>
+
+  <h2>Qué datos se tratan y dónde</h2>
+  <table>
+    <thead><tr><th>Dato</th><th>Dónde se guarda</th><th>Sale del dispositivo</th></tr></thead>
+    <tbody>
+      <tr><td>Productos, rutina, registros diarios, logros y ajustes</td><td>Almacenamiento local del navegador</td><td>No</td></tr>
+      <tr><td>Fotos de productos y, si lo permites, fotos de tu cara</td><td>Almacenamiento local del navegador (IndexedDB)</td><td>No</td></tr>
+      <tr><td>Diagnóstico declarado por un profesional (dato de salud), solo si das tu consentimiento</td><td>Almacenamiento local del navegador</td><td>No</td></tr>
+      <tr><td>Código de barras escaneado</td><td>—</td><td>Sí: se envía a Open Beauty Facts para buscar el producto</td></tr>
+      <tr><td>Imagen del producto de Open Beauty Facts</td><td>—</td><td>Tu navegador la descarga de sus servidores, que reciben tu dirección IP</td></tr>
+    </tbody>
+  </table>
+  <p>La cámara solo se usa mientras ves la pantalla de escaneo para leer el código. Las imágenes de la cámara no se envían a ningún sitio.</p>
+
+  <h2>Servicios de terceros</h2>
+  <ul>
+    <li><b>GitHub Pages</b> (GitHub, Inc.) aloja la web. Como cualquier servidor web, puede registrar tu dirección IP al cargar la página. <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Declaración de privacidad de GitHub</a>.</li>
+    <li><b>Open Beauty Facts</b>, base de datos abierta de cosméticos. Recibe el código de barras que buscas y tu dirección IP. <a href="https://world.openbeautyfacts.org/privacy" rel="noopener">Su política de privacidad</a>.</li>
+  </ul>
+
+  <h2>Base legal</h2>
+  <p>Los datos de salud (diagnóstico declarado) y las fotos de tu cara solo se guardan con tu consentimiento explícito, que puedes retirar en Perfil. El resto de datos se guarda en tu dispositivo porque son necesarios para que la app funcione.</p>
+
+  <h2>Cuánto tiempo se conservan</h2>
+  <p>Hasta que los borres. Puedes hacerlo en Perfil → «Borrar todos mis datos», o borrando los datos del sitio en los ajustes de tu navegador. Si los borras, no se pueden recuperar salvo que tengas una copia de seguridad.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Como no recibimos tus datos, el acceso, la rectificación, la portabilidad (copia de seguridad) y la supresión los ejerces tú desde la propia app. Para cualquier duda, escribe a <span class="pending">[PENDIENTE: correo]</span>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+
+  <h2>No es un producto sanitario</h2>
+  <p>afina skin no es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Para consejo médico, diagnóstico o tratamiento, consulta a un profesional sanitario.</p>
+
+  <p><a href="./">Volver a la app</a></p>
+</main>
+</body>
+</html>

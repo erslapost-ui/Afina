@@ -1,8 +1,7 @@
 {
-  "name": "skin-app-engine",
+  "name": "afina-skin-engine",
   "version": "1.0.0",
   "description": "Motor de compatibilidad INCI (nota 1-10)",
-  "main": "index.js",
   "directories": {
     "test": "tests"
   },
@@ -12,11 +11,12 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "devDependencies": {
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
   },
-  "type": "module"
+  "type": "module",
+  "private": true
 }

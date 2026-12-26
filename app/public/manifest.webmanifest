@@ -1,7 +1,7 @@
 {
   "name": "afina skin",
   "short_name": "afina skin",
-  "description": "Inventario, rutina y compatibilidad de productos de cuidado de la piel. No es un producto sanitario.",
+  "description": "Escanea tus productos, organiza tu rutina de mañana y noche y comprueba si un producto nuevo encaja. No es un producto sanitario.",
   "lang": "es",
   "start_url": "./#hoy",
   "scope": "./",
@@ -24,15 +24,17 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
-  "share_target": {
-    "action": "./?share=1",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  }
+  "id": "./",
+  "orientation": "portrait",
+  "categories": [
+    "lifestyle",
+    "beauty"
+  ]
 }

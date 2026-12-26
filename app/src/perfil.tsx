@@ -1,5 +1,6 @@
 /** Perfil: piel, objetivos, diagnóstico declarado, recordatorios, apariencia, datos y avisos. */
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { installMode, onInstallChange, promptInstall } from './install';
 import type { Objective } from '../../engine/src/types';
 import { useApp } from './app';
 import { APP_VERSION, BRAND } from './brand';
@@ -28,6 +29,8 @@ export function Perfil({ reset, replace }: { reset: () => void; replace: (s: App
   return (
     <div class="screen-pad perfil">
       <h1>Perfil</h1>
+
+      <InstallCard />
 
       <Section title="Tu piel">
         <div class="chips">{SKIN.map(([v, l]) => <button key={v} class={`chip ${s.profile.skinType === v ? 'is-on' : ''}`} aria-pressed={s.profile.skinType === v} onClick={() => prof({ skinType: v })}>{l}</button>)}</div>
@@ -91,6 +94,7 @@ export function Perfil({ reset, replace }: { reset: () => void; replace: (s: App
             <li>Cada aviso muestra su grado de evidencia (A–D) y su fuente.</li>
             <li>Lectura de códigos: ZXing (Apache 2.0) vía barcode-detector (MIT).</li>
           </ul>
+          {platform() === 'web' && <p class="small"><a href="./privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></p>}
         </details>
         <div class="about"><Logo size={28} /><span>{BRAND} · versión {APP_VERSION}</span></div>
       </Section>
@@ -128,5 +132,22 @@ function Backup({ mode, onClose, replace }: { mode: 'out' | 'in'; onClose: () =>
         </div>
       )}
     </Sheet>
+  );
+}
+
+function InstallCard() {
+  const [mode, setMode] = useState(installMode());
+  const [done, setDone] = useState(false);
+  useEffect(() => onInstallChange(() => setMode(installMode())), []);
+  if (mode === 'none' || mode === 'installed') return null;
+  return (
+    <section class="card install" aria-label="Instalar la app">
+      <header class="row"><span class="install__icon"><Logo size={40} /></span><div class="grow"><h2>Instala {BRAND} en tu móvil</h2><p class="small muted">Se abre desde la pantalla de inicio, a pantalla completa y sin conexión.</p></div></header>
+      {mode === 'prompt' && <button class="btn btn--primary btn--block" onClick={async () => setDone(await promptInstall())}><Icon name="download" size={18} />Instalar</button>}
+      {mode === 'ios' && <ol class="install__steps small"><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b> y toca <b>Añadir</b>.</li></ol>}
+      {mode === 'manual' && <p class="small">En el menú del navegador, elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</p>}
+      {done && <p class="small">Instalada. Ya la tienes en la pantalla de inicio.</p>}
+      <p class="small muted">Tus datos se guardan en este dispositivo. Si borras los datos del navegador, se borran también: haz copias desde «Tus datos».</p>
+    </section>
   );
 }
