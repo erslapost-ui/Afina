@@ -13,8 +13,8 @@ import type { InventoryItem, Pack } from './store';
 
 /** [fondo, envase, tinta] por tono, con la paleta del paquete de diseño. */
 const TONES: Record<string, [string, string, string]> = {
-  lav: ['#ECE6F2', '#D8CDE5', '#3A2E4B'], ter: ['#F7E3D8', '#E9B9A2', '#4A2515'], sag: ['#E3EBE1', '#B9CBB6', '#243822'],
-  deep: ['#DCE6D9', '#9DB598', '#1E301C'], sun: ['#FBEBD5', '#F0C98E', '#4D3412'], neu: ['#EFE8DE', '#DDD2C3', '#383B38'],
+  lav: ['#EEE7FF', '#C9B8FF', '#3D2A6B'], ter: ['#FFE8D6', '#FFB98A', '#6E300C'], sag: ['#DDF5EA', '#9FDDC3', '#1C5440'],
+  deep: ['#FFE3EC', '#FF9DBC', '#7A2341'], sun: ['#FFF1CC', '#FFD36B', '#634300'], neu: ['#F6ECF2', '#E4D3DF', '#45284D'],
 };
 const FAMILY_TONE: [string, string][] = [
   ['retinoid', 'lav'], ['bakuchiol', 'lav'], ['copper_peptide', 'lav'], ['peptide', 'lav'], ['uv_filter', 'sun'],

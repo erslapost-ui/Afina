@@ -8,7 +8,9 @@ import { Icon } from './icons';
 import { Fina } from './mascota';
 import { engineSteps } from './model';
 import { deletePhoto, listPhotos, putPhoto, toJpeg, type PhotoRec } from './photos';
-import { achievementState, brillo, KIND_LABEL, nextAchievements, STAGES, stageFor, streakInfo, weekSummary, type MedalKind } from './progress';
+import { achievementState, brillo, KIND_LABEL, nextAchievements, SKY_DECOR, skyState, STAGES, stageFor, streakInfo, tunedDays, weekSummary, type MedalKind } from './progress';
+import { Sky } from './sky';
+import { sPop } from './sound';
 import { fmtDate, todayISO, uid } from './store';
 import { Medal, Section, Sheet } from './ui';
 
@@ -17,6 +19,7 @@ export function Progreso() {
   const b = brillo(s), st = stageFor(b), nx = STAGES.find((x) => x.n === st.n + 1);
   const pct = nx ? Math.round(((b - st.min) / (nx.min - st.min)) * 100) : 100;
   const streak = streakInfo(s);
+  const sky = skyState(s);
   const wk = weekSummary(s);
   const next = nextAchievements(s, 3);
   const all = achievementState(s);
@@ -28,14 +31,22 @@ export function Progreso() {
   return (
     <div class="screen-pad progreso">
       <h1>Progreso</h1>
-      <section class="card card--hero fina-card" aria-label="Fina">
-        <Fina stage={st.n} mood={streak.todayTuned ? 'fiesta' : 'feliz'} size={140} onPoke={() => toast({ title: 'Fina está contenta de verte', icon: 'heart' })} />
-        <p class="eyebrow">Etapa {st.n} de 5</p>
-        <h2>{st.name}</h2>
-        <div class="glow-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={nx ? `Brillo hacia ${nx.name}` : 'Etapa máxima'}><span style={{ width: `${pct}%` }} /></div>
-        <p class="small muted">{nx ? `${b} de brillo · faltan ${nx.min - b} para ${nx.name}` : `${b} de brillo · etapa máxima`}</p>
-        <div class="stages" aria-hidden="true">{STAGES.map((x) => <span key={x.n} class={x.n <= st.n ? 'is-on' : ''}><Fina stage={x.n} size={34} /></span>)}</div>
-        <button class="linkbtn" onClick={() => setHow(true)}>Cómo gana brillo Fina</button>
+      <section class="card card--hero fina-card" aria-label="Tu cielo y Fina">
+        <Sky days={tunedDays(s)} height={230}>
+          <Fina stage={st.n} mood={streak.todayTuned ? 'fiesta' : 'feliz'} size={130} onPoke={() => { sPop(); toast({ title: 'Fina está contenta de verte', icon: 'heart' }); }} />
+        </Sky>
+        <div class="fina-card__body">
+          <div class="skycount"><b>{sky.stars}</b><span>{sky.stars === 1 ? 'estrella en tu cielo' : 'estrellas en tu cielo'}</span></div>
+          {sky.next ? <p class="small muted">{sky.next.at - sky.stars === 1 ? 'Falta 1 día completo' : `Faltan ${sky.next.at - sky.stars} días completos`} para {sky.next.name.toLowerCase()}.</p> : <p class="small muted">Has encendido todos los adornos del cielo.</p>}
+          <div class="decor" aria-label="Adornos del cielo">{SKY_DECOR.map((d) => <span key={d.id} class={`decor__i ${sky.stars >= d.at ? 'is-on' : ''}`} title={d.name}><small>{d.at}</small></span>)}</div>
+          <hr class="sep" />
+          <p class="eyebrow">Fina · etapa {st.n} de 5</p>
+          <h2>{st.name}</h2>
+          <div class="glow-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={nx ? `Brillo hacia ${nx.name}` : 'Etapa máxima'}><span style={{ width: `${pct}%` }} /></div>
+          <p class="small muted">{nx ? `${b} de brillo · faltan ${nx.min - b} para ${nx.name}` : `${b} de brillo · etapa máxima`}</p>
+          <div class="stages" aria-hidden="true">{STAGES.map((x) => <span key={x.n} class={x.n <= st.n ? 'is-on' : ''}><Fina stage={x.n} size={38} /></span>)}</div>
+          <button class="linkbtn" onClick={() => setHow(true)}>Cómo gana brillo Fina</button>
+        </div>
       </section>
 
       <div class="stats">
@@ -95,7 +106,7 @@ export function Progreso() {
       {how && (
         <Sheet label="Cómo gana brillo Fina" title="Cómo gana brillo Fina" onClose={() => setHow(false)}>
           <ul class="howlist">
-            <li><b>+10</b> cada día afinado (todos los pasos programados)</li>
+            <li><b>+10</b> cada día completo (todos los pasos programados), que además enciende una estrella en tu cielo</li>
             <li><b>+3</b> cada mañana o noche completa</li>
             <li><b>+4</b> cada reaplicación de protector a tiempo en modo sol</li>
             <li><b>+5</b> cada descubrimiento nuevo</li>

@@ -14,7 +14,7 @@ const PWA_HEAD = `
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<meta name="theme-color" content="#F5EFE6">
+<meta name="theme-color" content="#FFF5EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="afina skin">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">`;

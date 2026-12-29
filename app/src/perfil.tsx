@@ -71,6 +71,10 @@ export function Perfil({ reset, replace }: { reset: () => void; replace: (s: App
           : <p class="small muted">Los avisos del sistema llegan con la app instalada en el móvil. {platform() === 'artifact' ? 'En esta vista previa no se envían.' : ''}</p>}
       </Section>
 
+      <Section title="Sonido">
+        <label class="check"><input type="checkbox" checked={s.settings?.sound !== false} onChange={(e) => sett({ sound: (e.target as HTMLInputElement).checked })} /><span>Sonidos al completar pasos, días y logros</span></label>
+      </Section>
+
       <Section title="Apariencia">
         <div class="seg">{([['auto', 'Automática'], ['light', 'Clara'], ['dark', 'Oscura']] as const).map(([v, l]) => <button key={v} class={(s.settings?.theme ?? 'auto') === v ? 'is-on' : ''} aria-pressed={(s.settings?.theme ?? 'auto') === v} onClick={() => sett({ theme: v })}>{l}</button>)}</div>
       </Section>

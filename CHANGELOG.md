@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.10.0 · 29 de diciembre de 2026 · identidad «amanecer mochi»
+
+- Paleta nueva: crema melocotón, rosa mochi, mañana albaricoque, noche lavanda y estrellas doradas; modo noche morado.
+- Tipografías redondeadas incluidas en la app (Fredoka y Nunito, licencia OFL).
+- Fina redibujada como mochi, con 5 etapas (clip de estrella, lazo, lunita, corona de estrellas) y 5 estados.
+- Tarro de brillo en Hoy: se llena con cada paso; lleno = día completo = una estrella.
+- Cielo en Progreso: una estrella por día completo, para siempre; adornos a los 3, 7, 14, 30, 60 y 100 días.
+- Semana en estrellas, botones «gelatina», sonidos cortos opcionales (Perfil → Sonido).
+- Logo e iconos nuevos.
+
 ## 0.9.1 · 29 de diciembre de 2026
 
 - Búsqueda en tres bases abiertas: Open Beauty Facts, Open Products Facts y Open Food Facts (sin coste).

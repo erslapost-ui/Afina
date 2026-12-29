@@ -146,3 +146,22 @@ export function weekSummary(s: AppState, today = todayISO()) {
   const reactions = days.map((d) => s.logs[d.iso]?.reaction).filter(Boolean) as string[];
   return { tuned, sun, disc, reactions };
 }
+
+// ---------- cielo de estrellas: una estrella por día afinado, adornos por hitos ----------
+export function tunedDays(s: AppState): string[] {
+  const first = firstDay(s);
+  return Object.keys(s.logs).filter((d) => rawStatus(s, d, first) === 'tuned').sort();
+}
+export interface SkyDecor { id: string; name: string; at: number }
+export const SKY_DECOR: SkyDecor[] = [
+  { id: 'nube', name: 'Nube de algodón', at: 3 },
+  { id: 'luna', name: 'Luna creciente', at: 7 },
+  { id: 'cometa', name: 'Cometa', at: 14 },
+  { id: 'arcoiris', name: 'Arcoíris de amanecer', at: 30 },
+  { id: 'aurora', name: 'Aurora', at: 60 },
+  { id: 'constelacion', name: 'Constelación de Fina', at: 100 },
+];
+export const skyState = (s: AppState) => {
+  const stars = tunedDays(s).length;
+  return { stars, unlocked: SKY_DECOR.filter((d) => stars >= d.at), next: SKY_DECOR.find((d) => stars < d.at) ?? null };
+};

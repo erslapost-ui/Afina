@@ -7,6 +7,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'p
 import { BRAND } from './brand';
 import { sampleState } from './catalog';
 import { haptic } from './haptics';
+import { setSound, sFanfare } from './sound';
 import { Icon, type IconName } from './icons';
 import { Fina } from './mascota';
 import { Onboarding } from './onboarding';
@@ -49,6 +50,7 @@ export function App() {
   const [saveFail, setSaveFail] = useState(false);
   const key = useRef(0);
   useTheme(s.settings?.theme);
+  useEffect(() => setSound(s.settings?.sound !== false), [s.settings?.sound]);
 
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(id); }, []);
   useEffect(() => { setSaveFail(!saveState(s)); }, [s]);
@@ -66,7 +68,7 @@ export function App() {
       const fresh = newlyEarned(next, today);
       if (fresh.length) {
         next = { ...next, achievements: { ...(next.achievements ?? {}), ...Object.fromEntries(fresh.map((id) => [id, today])) } };
-        if (!opts.quiet && !next.examples) setTimeout(() => { haptic('success'); setMedal(fresh[0]); }, 650);
+        if (!opts.quiet && !next.examples) setTimeout(() => { haptic('success'); sFanfare(); setMedal(fresh[0]); }, 650);
       }
       const before = prev.mascot?.stage ?? stageFor(brillo(prev, today)).n;
       const after = stageFor(brillo(next, today)).n;
@@ -148,7 +150,7 @@ function MedalSheet({ id, onClose }: { id: string; onClose: () => void }) {
 
 function EvolveSheet({ stage, onClose }: { stage: number; onClose: () => void }) {
   const st = STAGES[stage - 1];
-  useEffect(() => { haptic('success'); }, []);
+  useEffect(() => { haptic('success'); sFanfare(); }, []);
   return (
     <Sheet label="Fina crece" onClose={onClose}>
       <div class="celebrate celebrate--evolve">

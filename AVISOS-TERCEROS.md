@@ -7,6 +7,7 @@ afina skin usa estos componentes y datos de terceros.
 | [Preact](https://preactjs.com) | Interfaz | MIT |
 | [barcode-detector](https://github.com/Sec-ant/barcode-detector) | Lectura de códigos de barras en navegadores sin lector propio | MIT |
 | [zxing-wasm](https://github.com/Sec-ant/zxing-wasm), compilado de [ZXing-C++](https://github.com/zxing-cpp/zxing-cpp) | Motor de lectura de códigos (`zxing_reader.wasm`) | MIT (zxing-wasm) · Apache 2.0 (ZXing-C++) |
+| [Fredoka](https://fonts.google.com/specimen/Fredoka) y [Nunito](https://fonts.google.com/specimen/Nunito) vía Fontsource | Tipografías | SIL Open Font License 1.1 |
 | [Capacitor](https://capacitorjs.com) | Base de la futura app nativa (avisos y vibración) | MIT |
 | [Open Beauty Facts](https://world.openbeautyfacts.org) | Datos de producto consultados por código de barras | Base de datos: ODbL 1.0 · Contenidos: DbCL 1.0 · Imágenes: CC BY-SA 3.0 |
 

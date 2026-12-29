@@ -12,11 +12,13 @@ import { Fina, type Mood } from './mascota';
 import { bestMove, engineSteps, scheduledOn } from './model';
 import { ProductImage } from './picon';
 import { platform } from './platform';
-import { daySlots, firstSteps, streakInfo, weekStrip, brillo, stageFor } from './progress';
+import { daySlots, firstSteps, streakInfo, weekStrip, brillo, stageFor, tunedDays } from './progress';
+import { GlowJar, Sky, StarWeek } from './sky';
+import { sChime, sFanfare, sPop } from './sound';
 import { cancelSunReminders, scheduleSunReminders } from './reminders';
 import { activateSun, applySunscreen, deactivateSun, demoAdvance, dueCount, fmtLeft, fmtTime, markWet, nextDue, rewardedCount, sunToday, REAPPLY_MIN } from './sol';
 import { DAY_LONG, DAY_SHORT, daysUntil, fmtDate, todayISO, useByDate, weekdayOf, type AppState, type InventoryItem, type RoutineStepRec } from './store';
-import { DayRing, GradeBadge, GradeDetail, Sheet, type GradeContext } from './ui';
+import { GradeBadge, GradeDetail, Sheet, type GradeContext } from './ui';
 
 const SLOT_LABEL: Record<Slot, string> = { AM: 'Mañana', PM: 'Noche' };
 
@@ -30,20 +32,8 @@ export function toggleStep(s: AppState, recId: string, today = todayISO()): AppS
 }
 
 export function WeekStrip({ s }: { s: AppState }) {
-  const days = weekStrip(s);
-  const label: Record<string, string> = { tuned: 'afinado', paused: 'pausa', missed: 'sin completar', rest: 'descanso', today: 'hoy', none: '' };
-  return (
-    <ol class="week" aria-label="Últimos 7 días">
-      {days.map((d) => (
-        <li key={d.iso} class={`week__d week__d--${d.status}`} aria-label={`${DAY_LONG[d.wd]}: ${label[d.status] || 'sin datos'}`}>
-          <span class="week__dot" aria-hidden="true">{d.status === 'tuned' ? <Icon name="check" size={14} /> : d.status === 'paused' ? '–' : ''}</span>
-          <small aria-hidden="true">{DAY_SHORT[d.wd]}</small>
-        </li>
-      ))}
-    </ol>
-  );
+  return <StarWeek days={weekStrip(s)} />;
 }
-
 function companion(s: AppState, now: Date): { mood: Mood; text: string } {
   const today = todayISO(now), sl = daySlots(s, today), sun = sunToday(s, now);
   const total = sl.AM.total + sl.PM.total, done = sl.AM.done + sl.PM.done, h = now.getHours();
@@ -89,9 +79,9 @@ export function Hoy() {
     const nowFull = next.logs[today].full ?? [];
     const nsl = daySlots(next, today);
     const tuned = nsl.AM.done + nsl.PM.done >= nsl.AM.total + nsl.PM.total;
-    if (!done.has(r.id)) haptic('medium');
-    if (tuned && !wasTuned) { haptic('success'); toast({ title: '¡Día afinado!', sub: `Racha: ${streakInfo(next, today).days} ${streakInfo(next, today).days === 1 ? 'día' : 'días'} · +10 de brillo`, icon: 'spark', burst: true }); }
-    else { const fresh = nowFull.find((k) => !was.has(k)); if (fresh) { haptic('success'); toast({ title: `${SLOT_LABEL[fresh]} afinada`, sub: '+3 de brillo', icon: fresh === 'AM' ? 'sun' : 'moon' }); } }
+    if (!done.has(r.id)) { haptic('medium'); sPop(); }
+    if (tuned && !wasTuned) { haptic('success'); sFanfare(); toast({ title: '¡Día completo! Nueva estrella', sub: `${tunedDays(next).length} en tu cielo · racha de ${streakInfo(next, today).days} ${streakInfo(next, today).days === 1 ? 'día' : 'días'}`, icon: 'spark', burst: true }); }
+    else { const fresh = nowFull.find((k) => !was.has(k)); if (fresh) { haptic('success'); sChime(); toast({ title: `${SLOT_LABEL[fresh]} afinada`, sub: '+3 de brillo', icon: fresh === 'AM' ? 'sun' : 'moon' }); } }
   };
 
   const foundToday = Object.values(s.discoveries?.found ?? {}).includes(today);
@@ -115,15 +105,15 @@ export function Hoy() {
       </header>
 
       <section class="today card card--hero" aria-label="Tu día">
-        <div class="today__ring">
-          <DayRing am={sl.AM} pm={sl.PM} size={100} />
-          <div class="today__legend">
-            <span><i class="dot dot--am" />Mañana {sl.AM.done} de {sl.AM.total}</span>
-            <span><i class="dot dot--pm" />Noche {sl.PM.done} de {sl.PM.total}</span>
-          </div>
+        <Sky days={tunedDays(s)} compact height={200}>
+          <GlowJar am={sl.AM} pm={sl.PM} size={118} />
+          <div class="today__fina"><Fina stage={stage} mood={c.mood} size={112} onPoke={() => { setPoke((x) => x + 1); sPop(); }} /></div>
+        </Sky>
+        <p class="bubble" aria-live="polite" key={poke}>{poke % 3 === 2 ? '¡Hola! Me encanta que vengas.' : c.text}</p>
+        <div class="today__legend">
+          <span><i class="dot dot--am" />Mañana {sl.AM.done} de {sl.AM.total}</span>
+          <span><i class="dot dot--pm" />Noche {sl.PM.done} de {sl.PM.total}</span>
         </div>
-        <div class="today__fina"><Fina stage={stage} mood={c.mood} size={86} onPoke={() => setPoke((x) => x + 1)} /></div>
-        <p class="bubble" aria-live="polite" key={poke}>{poke % 3 === 2 ? '¡Hola! Me gusta cuando vienes.' : c.text}</p>
         <WeekStrip s={s} />
       </section>
 

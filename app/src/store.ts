@@ -57,7 +57,7 @@ export interface AppState {
   sun?: Record<string, SunDay>;
   discoveries?: { found: Record<string, string>; trip?: { id: string; leftAt: string; readyAt: string } };
   mascot?: { stage: number };
-  settings?: { remindAM?: string; remindPM?: string; sunUntil?: string; theme?: 'auto' | 'light' | 'dark' };
+  settings?: { remindAM?: string; remindPM?: string; sunUntil?: string; theme?: 'auto' | 'light' | 'dark'; sound?: boolean };
 }
 
 export const CONSENT_VERSION = '2026-12-26';
