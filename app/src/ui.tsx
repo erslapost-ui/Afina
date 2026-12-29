@@ -138,7 +138,7 @@ export function Toast({ t, onEnd }: { t: ToastMsg | null; onEnd: () => void }) {
 export function Empty({ icon, title, children, action }: { icon: IconName; title: string; children?: ComponentChildren; action?: ComponentChildren }) {
   return (
     <div class="empty">
-      <span class="empty__icon"><Icon name={icon} size={30} /></span>
+      {icon !== 'jar' && <span class="empty__icon"><Icon name={icon} size={30} /></span>}
       <h3>{title}</h3>
       {children && <p class="muted">{children}</p>}
       {action}

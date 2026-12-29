@@ -105,9 +105,9 @@ export function Hoy() {
       </header>
 
       <section class="today card card--hero" aria-label="Tu día">
-        <Sky days={tunedDays(s)} compact height={200}>
-          <GlowJar am={sl.AM} pm={sl.PM} size={118} />
-          <div class="today__fina"><Fina stage={stage} mood={c.mood} size={112} onPoke={() => { setPoke((x) => x + 1); sPop(); }} /></div>
+        <Sky days={tunedDays(s)} compact height={214}>
+          <GlowJar am={sl.AM} pm={sl.PM} size={96} />
+          <div class="today__fina"><Fina stage={stage} mood={c.mood} size={128} onPoke={() => { setPoke((x) => x + 1); sPop(); }} /></div>
         </Sky>
         <p class="bubble" aria-live="polite" key={poke}>{poke % 3 === 2 ? '¡Hola! Me encanta que vengas.' : c.text}</p>
         <div class="today__legend">

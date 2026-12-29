@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.11.0 · 29 de diciembre de 2026 · arte ilustrado
+
+- Ilustraciones generadas con Gemini (Google) y recortadas: Fina perlada (5 estados y 5 etapas), cielos de amanecer y de noche, tarro de cristal, balda con frascos e icono de la app.
+- Paleta más sobria (rosa empolvado, champán, lavanda grisácea) y titulares en Fraunces.
+- El tarro de cristal se rellena por dentro con la mañana y la noche; al completarse, estrella y destello.
+- Dibujos de producto más suaves, con tapones champán.
+
 ## 0.10.0 · 29 de diciembre de 2026 · identidad «amanecer mochi»
 
 - Paleta nueva: crema melocotón, rosa mochi, mañana albaricoque, noche lavanda y estrellas doradas; modo noche morado.

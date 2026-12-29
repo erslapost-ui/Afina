@@ -1,3 +1,4 @@
+import logoImg from './assets/logo.webp';
 /**
  * Iconos de la interfaz: trazo redondeado de 1,8 px en rejilla de 24, con relleno suave opcional (.duo)
  * en el color de acento del contexto. Un solo componente y un mapa de trazos para que todos sean coherentes.
@@ -60,19 +61,7 @@ export function Icon({ name, size = 22, label, class: cls = '' }: { name: IconNa
   );
 }
 
-/** Marca: la cara de Fina mochi sobre un amanecer rosa. */
+/** Marca: el icono de la app (Fina sobre el amanecer). */
 export function Logo({ size = 30 }: { size?: number }) {
-  return (
-    <svg class="logo" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
-      <defs><linearGradient id="logoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C9FF" /><stop offset=".55" stop-color="#FFB8CF" /><stop offset="1" stop-color="#FFC59A" /></linearGradient></defs>
-      <rect width="64" height="64" rx="18" fill="url(#logoSky)" />
-      <path d="M32 15c14 0 21 11 21 23s-9 18-21 18-21-6-21-18 7-23 21-23z" fill="#fff" stroke="#45284D" stroke-width="2.6" />
-      <ellipse cx="22.5" cy="42" rx="4" ry="2.4" fill="#FF8FB1" opacity=".6" />
-      <ellipse cx="41.5" cy="42" rx="4" ry="2.4" fill="#FF8FB1" opacity=".6" />
-      <ellipse cx="26" cy="35.5" rx="2.3" ry="2.9" fill="#45284D" />
-      <ellipse cx="38" cy="35.5" rx="2.3" ry="2.9" fill="#45284D" />
-      <path d="M28.5 41.5q3.5 3.5 7 0" fill="none" stroke="#45284D" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M46 10l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#FFC94D" stroke="#45284D" stroke-width="1.4" stroke-linejoin="round" />
-    </svg>
-  );
+  return <img class="logo" src={logoImg} width={size} height={size} alt="" aria-hidden="true" style={{ borderRadius: Math.round(size * 0.24) + 'px' }} />;
 }

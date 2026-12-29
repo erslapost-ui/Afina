@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Objective } from '../../engine/src/types';
 import { CONCERN_CODES, DIAGNOSES, DISCLAIMER, OBJECTIVES, RED_FLAGS } from './catalog';
 import { CONSENT_VERSION, type AppState } from './store';
-import { Fina } from './mascota';
+import shelfImg from './assets/shelf.webp';
 import { Logo } from './icons';
 import { BRAND, BRAND_TAGLINE } from './brand';
 
@@ -44,7 +44,7 @@ export function Onboarding({ initial, onFinish, onExamples }: { initial: AppStat
       {step === 'hello' && (
         <div class="onb__card onb__hello">
           <div class="onb__brand"><Logo size={36} /><span>{BRAND}</span></div>
-          <Fina stage={2} mood="fiesta" size={150} />
+          <img class="shelf-art shelf-art--hello" src={shelfImg} alt="Fina en una balda junto a tres frascos" />
           <h1>{BRAND_TAGLINE}</h1>
           <p>Escanea lo que ya tienes, ordena tu mañana y tu noche y descubre si un producto nuevo encaja antes de comprarlo. Fina te acompaña cada día que completas tu rutina.</p>
           <div class="actions">

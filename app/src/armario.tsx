@@ -8,6 +8,7 @@ import { ProductImage } from './picon';
 import { safeCompare } from './scoring';
 import { daysUntil, emptyState, useByDate, type InventoryItem } from './store';
 import { Empty, Score } from './ui';
+import shelfImg from './assets/shelf.webp';
 
 type Filter = 'todos' | 'rutina' | 'fuera' | 'sin abrir' | 'caduca' | 'terminado';
 const FILTERS: [Filter, string][] = [['todos', 'Todos'], ['rutina', 'En mi rutina'], ['fuera', 'Fuera de rutina'], ['sin abrir', 'Sin abrir'], ['caduca', 'Caduca pronto'], ['terminado', 'Terminados']];
@@ -22,6 +23,7 @@ export function Armario() {
     return (
       <div class="screen-pad">
         <h1>Armario</h1>
+        <img class="shelf-art" src={shelfImg} alt="" />
         <Empty icon="jar" title="Tu armario está vacío" action={<div class="actions"><button class="btn btn--primary" onClick={() => openAdd()}><Icon name="barcode" size={18} />Escanear un producto</button><button class="btn btn--ghost" onClick={() => set(() => sampleState({ ...emptyState(), onboarded: true }))}>Ver con datos de ejemplo</button></div>}>
           Escanea el código de barras o haz fotos de la etiqueta. Cada producto aparece con su foto, cuándo usarlo y su nota de compatibilidad.
         </Empty>

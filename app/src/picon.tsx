@@ -13,8 +13,8 @@ import type { InventoryItem, Pack } from './store';
 
 /** [fondo, envase, tinta] por tono, con la paleta del paquete de diseño. */
 const TONES: Record<string, [string, string, string]> = {
-  lav: ['#EEE7FF', '#C9B8FF', '#3D2A6B'], ter: ['#FFE8D6', '#FFB98A', '#6E300C'], sag: ['#DDF5EA', '#9FDDC3', '#1C5440'],
-  deep: ['#FFE3EC', '#FF9DBC', '#7A2341'], sun: ['#FFF1CC', '#FFD36B', '#634300'], neu: ['#F6ECF2', '#E4D3DF', '#45284D'],
+  lav: ['#F1ECF8', '#D9CFF0', '#4A3C6E'], ter: ['#FBEDE3', '#F2CDB5', '#6A3A22'], sag: ['#EAF4EE', '#C4E2D3', '#2A5A48'],
+  deep: ['#F9EAEE', '#EDC3CF', '#6E3346'], sun: ['#FBF3E1', '#EBD39E', '#5A4310'], neu: ['#F6EFF1', '#E6DADF', '#3E2C3F'],
 };
 const FAMILY_TONE: [string, string][] = [
   ['retinoid', 'lav'], ['bakuchiol', 'lav'], ['copper_peptide', 'lav'], ['peptide', 'lav'], ['uv_filter', 'sun'],
@@ -33,16 +33,16 @@ const initials = (it: Pick<InventoryItem, 'brand' | 'name'>) => {
 
 /** Envase dibujado en un lienzo de 64. `y` = altura de la etiqueta. */
 function shape(p: Pack, f: string, ink: string) {
-  const s = { fill: f, stroke: ink, 'stroke-width': 1.6, 'stroke-linejoin': 'round' } as const;
+  const s = { fill: f, stroke: ink, 'stroke-width': 1.1, 'stroke-opacity': 0.45, 'stroke-linejoin': 'round' } as const;
   const hl = { fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.55 } as const;
   switch (p) {
-    case 'cuentagotas': return { y: 44, el: [<path d="M28 6c0-2.5 8-2.5 8 0v9h-8z" {...s} fill={ink} opacity=".85" />, <rect x="24.5" y="15" width="15" height="5" rx="1.6" {...s} />, <path d="M21 28a7 7 0 0 1 7-8h8a7 7 0 0 1 7 8v22a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7z" {...s} />, <path d="M25.5 29v16" {...hl} />] };
+    case 'cuentagotas': return { y: 44, el: [<path d="M28 6c0-2.5 8-2.5 8 0v9h-8z" {...s} fill="#E2CDA4" />, <rect x="24.5" y="15" width="15" height="5" rx="1.6" {...s} />, <path d="M21 28a7 7 0 0 1 7-8h8a7 7 0 0 1 7 8v22a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7z" {...s} />, <path d="M25.5 29v16" {...hl} />] };
     case 'dosificador': return { y: 44, el: [<path d="M29 9h8v6h-8z" {...s} />, <path d="M37 11h8" stroke={ink} stroke-width="1.6" stroke-linecap="round" />, <rect x="26" y="15" width="12" height="5" rx="1.4" {...s} />, <rect x="20" y="20" width="24" height="37" rx="7" {...s} />, <path d="M24.5 26v22" {...hl} />] };
-    case 'tubo': return { y: 32, el: [<path d="M21 7h22l-2.5 38a4 4 0 0 1-4 3.7h-9a4 4 0 0 1-4-3.7z" {...s} />, <rect x="25" y="48.5" width="14" height="9" rx="2" {...s} fill={ink} opacity=".85" />, <path d="M25 10h14" stroke={ink} stroke-width="1.2" opacity=".5" />, <path d="M25.5 15l1.2 24" {...hl} />] };
-    case 'tarro': return { y: 45, el: [<rect x="13" y="24" width="38" height="10" rx="3.5" {...s} fill={ink} opacity=".85" />, <path d="M15 34h34v14a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8z" {...s} />, <path d="M19 38v10" {...hl} />] };
-    case 'frasco': return { y: 44, el: [<rect x="26" y="7" width="12" height="9" rx="2" {...s} fill={ink} opacity=".85" />, <path d="M27 16h10v4l5 5v27a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5V25l5-5z" {...s} />, <path d="M26 28v20" {...hl} />] };
-    case 'spray': return { y: 44, el: [<path d="M27 6h8l4 3v5h-12z" {...s} fill={ink} opacity=".85" />, <path d="M39 9h4" stroke={ink} stroke-width="1.6" stroke-linecap="round" />, <rect x="23" y="14" width="18" height="43" rx="6" {...s} />, <path d="M27 20v26" {...hl} />] };
-    case 'stick': return { y: 42, el: [<path d="M25 8a7 7 0 0 1 14 0v8H25z" {...s} />, <rect x="23" y="16" width="18" height="41" rx="4" {...s} fill={ink} opacity=".85" />, <rect x="23" y="30" width="18" height="18" {...s} />] };
+    case 'tubo': return { y: 32, el: [<path d="M21 7h22l-2.5 38a4 4 0 0 1-4 3.7h-9a4 4 0 0 1-4-3.7z" {...s} />, <rect x="25" y="48.5" width="14" height="9" rx="2" {...s} fill="#E2CDA4" />, <path d="M25 10h14" stroke={ink} stroke-width="1.2" opacity=".5" />, <path d="M25.5 15l1.2 24" {...hl} />] };
+    case 'tarro': return { y: 45, el: [<rect x="13" y="24" width="38" height="10" rx="3.5" {...s} fill="#E2CDA4" />, <path d="M15 34h34v14a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8z" {...s} />, <path d="M19 38v10" {...hl} />] };
+    case 'frasco': return { y: 44, el: [<rect x="26" y="7" width="12" height="9" rx="2" {...s} fill="#E2CDA4" />, <path d="M27 16h10v4l5 5v27a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5V25l5-5z" {...s} />, <path d="M26 28v20" {...hl} />] };
+    case 'spray': return { y: 44, el: [<path d="M27 6h8l4 3v5h-12z" {...s} fill="#E2CDA4" />, <path d="M39 9h4" stroke={ink} stroke-width="1.6" stroke-linecap="round" />, <rect x="23" y="14" width="18" height="43" rx="6" {...s} />, <path d="M27 20v26" {...hl} />] };
+    case 'stick': return { y: 42, el: [<path d="M25 8a7 7 0 0 1 14 0v8H25z" {...s} />, <rect x="23" y="16" width="18" height="41" rx="4" {...s} fill="#E2CDA4" />, <rect x="23" y="30" width="18" height="18" {...s} />] };
   }
 }
 
