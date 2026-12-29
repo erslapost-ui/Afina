@@ -22,13 +22,14 @@ import { Fina } from './mascota';
 import { PackArt, ProductImage } from './picon';
 import { putPhoto, toJpeg } from './photos';
 import { platform } from './platform';
-import { isValidEan, lookup, lookupErrorText, saveLocal } from './products';
+import { isValidEan, lookup, lookupErrorText, saveLocal, SOURCE_LABEL, webSearchUrl } from './products';
+import { isIOS } from './install';
 import { safeCompare } from './scoring';
 import { todayISO, uid, type InventoryItem } from './store';
 
 export type AddStart = { kind: 'menu' | 'camera' | 'label' | 'paste' | 'code' };
-interface Draft { ean?: string; name: string; brand: string; inci: string; sizeText?: string; paoMonths?: number; expiresAt?: string; imageUrl?: string; photo?: string; source: InventoryItem['source']; store?: string; storeUrl?: string; warnings: string[]; example?: boolean }
-type View = { v: 'menu' } | { v: 'camera' } | { v: 'busy'; text: string } | { v: 'review'; d: Draft; note?: string } | { v: 'paste' } | { v: 'code' } | { v: 'label' } | { v: 'saved'; id: string; name: string };
+interface Draft { sourceUrl?: string; ean?: string; name: string; brand: string; inci: string; sizeText?: string; paoMonths?: number; expiresAt?: string; imageUrl?: string; photo?: string; source: InventoryItem['source']; store?: string; storeUrl?: string; warnings: string[]; example?: boolean }
+type View = { v: 'menu' } | { v: 'camera' } | { v: 'busy'; text: string } | { v: 'review'; d: Draft; note?: string; missing?: boolean } | { v: 'paste' } | { v: 'code' } | { v: 'label' } | { v: 'saved'; id: string; name: string };
 
 const blank = (p: Partial<Draft> = {}): Draft => ({ name: '', brand: '', inci: '', source: 'manual', warnings: [], ...p });
 
@@ -45,10 +46,10 @@ export function Anadir({ start, onClose }: { start: AddStart; onClose: () => voi
     const r = await lookup(ean);
     if (r.status === 'found') {
       const p = r.product;
-      setView({ v: 'review', d: blank({ ean, name: p.name ?? '', brand: p.brand ?? '', inci: p.inci ?? '', sizeText: p.sizeText, paoMonths: p.paoMonths, imageUrl: p.imageUrl, photo: p.imageUrl && platform() !== 'artifact' ? undefined : photo, source: p.source === 'ejemplo' ? 'ejemplo' : p.source === 'propio' ? 'propio' : 'openbeautyfacts', store: p.store, storeUrl: p.storeUrl, warnings: r.warnings, example: p.source === 'ejemplo' }) });
+      setView({ v: 'review', d: blank({ ean, name: p.name ?? '', brand: p.brand ?? '', inci: p.inci ?? '', sizeText: p.sizeText, paoMonths: p.paoMonths, imageUrl: p.imageUrl, photo: p.imageUrl && platform() !== 'artifact' ? undefined : photo, source: p.source, sourceUrl: p.sourceUrl, store: p.store, storeUrl: p.storeUrl, warnings: r.warnings, example: p.source === 'ejemplo' }), note: p.source === 'ejemplo' || p.source === 'propio' ? undefined : `Encontrado en ${SOURCE_LABEL[p.source]}. Revisa los datos antes de guardar.` });
     } else if (r.status === 'not_found') {
-      setView({ v: 'review', d: blank({ ean, photo, source: 'manual' }), note: r.canOnline ? 'Open Beauty Facts no tiene este código. Lee la etiqueta o pega los ingredientes y quedará guardado para la próxima vez.' : 'En esta vista previa no hay conexión con Open Beauty Facts: solo se reconocen los códigos de ejemplo y los que ya hayas guardado. Completa los datos leyendo la etiqueta o pegando los ingredientes.' });
-    } else setView({ v: 'review', d: blank({ ean, photo }), note: lookupErrorText[r.reason] });
+      setView({ v: 'review', d: blank({ ean, photo, source: 'manual' }), missing: true, note: r.canOnline ? `Este producto aún no está en ${r.tried.join(', ')} ni en el catálogo de afina skin. Complétalo una vez y quedará guardado.` : 'Esta vista previa de Claude no tiene internet: solo reconoce los códigos de ejemplo y los que hayas guardado. En la web instalada sí busca en las bases de productos.' });
+    } else setView({ v: 'review', d: blank({ ean, photo }), missing: true, note: lookupErrorText[r.reason] });
   };
   const onCodePhoto = async (f?: File) => {
     if (!f) return;
@@ -90,7 +91,7 @@ export function Anadir({ start, onClose }: { start: AddStart; onClose: () => voi
         {view.v === 'code' && <CodeEntry onCode={byCode} />}
         {view.v === 'paste' && <Paste onDone={(d) => setView({ v: 'review', d })} />}
         {view.v === 'label' && <Label onDone={(d) => setView({ v: 'review', d })} />}
-        {view.v === 'review' && <Review key={view.d.ean ?? 'x'} d0={view.d} note={view.note} labelOk={!!labelOk} onSaved={(id, name) => setView({ v: 'saved', id, name })} />}
+        {view.v === 'review' && <Review key={view.d.ean ?? 'x'} d0={view.d} note={view.note} missing={view.missing} labelOk={!!labelOk} onSaved={(id, name) => setView({ v: 'saved', id, name })} />}
         {view.v === 'saved' && <Saved id={view.id} name={view.name} again={() => setView({ v: 'menu' })} onClose={onClose} />}
       </div>
     </div>
@@ -235,7 +236,7 @@ function Label({ onDone }: { onDone: (d: Draft) => void }) {
 }
 
 // ---------- revisión ----------
-function Review({ d0, note, labelOk, onSaved }: { d0: Draft; note?: string; labelOk: boolean; onSaved: (id: string, name: string) => void }) {
+function Review({ d0, note, missing, labelOk, onSaved }: { d0: Draft; note?: string; missing?: boolean; labelOk: boolean; onSaved: (id: string, name: string) => void }) {
   const { s, set, openProduct } = useApp();
   const [d, setD] = useState<Draft>(d0);
   const [reading, setReading] = useState<string | null>(null);
@@ -265,7 +266,7 @@ function Review({ d0, note, labelOk, onSaved }: { d0: Draft; note?: string; labe
     let photoId: string | undefined;
     if (d.photo) { photoId = uid(); try { await putPhoto({ id: photoId, kind: 'producto', date: today, dataUrl: d.photo }); } catch { photoId = undefined; } }
     const name = d.name.trim() || 'Producto sin nombre';
-    const it: InventoryItem = { id, name, brand: d.brand.trim(), inci: d.inci.trim(), ean: d.ean, sizeText: d.sizeText, paoMonths: d.paoMonths, expiresAt: d.expiresAt, imageUrl: d.imageUrl, photoId, prescribed: false, status: opened ? 'en uso' : 'sin abrir', openedAt: opened ? today : undefined, category: cat, pack: inferPack(name, cat), addedAt: today, source: d.source, store: d.store, storeUrl: d.storeUrl, example: d.example };
+    const it: InventoryItem = { id, name, brand: d.brand.trim(), inci: d.inci.trim(), ean: d.ean, sizeText: d.sizeText, paoMonths: d.paoMonths, expiresAt: d.expiresAt, imageUrl: d.imageUrl, photoId, prescribed: false, status: opened ? 'en uso' : 'sin abrir', openedAt: opened ? today : undefined, category: cat, pack: inferPack(name, cat), addedAt: today, source: d.source, sourceUrl: d.sourceUrl, store: d.store, storeUrl: d.storeUrl, example: d.example };
     set((x) => ({ ...x, inventory: [it, ...x.inventory], routine: [...x.routine, ...slots.map((k) => ({ id: uid(), itemId: id, slot: k, days: [] }))] }));
     if (d.ean && !d.example && it.inci) saveLocal({ ean: d.ean, name, brand: it.brand, inci: it.inci, sizeText: it.sizeText, paoMonths: it.paoMonths, imageUrl: it.imageUrl, storeUrl: it.storeUrl, store: it.store, source: 'propio', updatedAt: new Date().toISOString() });
     haptic('medium');
@@ -273,7 +274,7 @@ function Review({ d0, note, labelOk, onSaved }: { d0: Draft; note?: string; labe
   };
 
   if (reading) return <div class="busy"><Fina stage={2} mood="explorando" size={110} /><p>{reading}</p><span class="dots" aria-hidden="true"><i /><i /><i /></span></div>;
-  const preview: Pick<InventoryItem, 'name' | 'inci' | 'brand' | 'category' | 'pack'> = { name: d.name || 'Producto', inci: d.inci, brand: d.brand, category: cat };
+  const preview: Pick<InventoryItem, 'name' | 'inci' | 'brand' | 'category' | 'pack'> = { name: d.name, inci: d.inci, brand: d.brand, category: cat };
   return (
     <div class="stack review">
       {note && <p class="note small">{note}</p>}
@@ -296,6 +297,17 @@ function Review({ d0, note, labelOk, onSaved }: { d0: Draft; note?: string; labe
         <label class="field"><span>Marca</span><input value={d.brand} onInput={f('brand')} /></label>
         <label class="field"><span>Ingredientes (INCI)</span><textarea rows={4} value={d.inci} onInput={f('inci')} placeholder="Aqua, Glycerin, …" /></label>
       </div>
+      {!d.inci.trim() && d.ean && platform() !== 'artifact' && (
+        <section class="card complete">
+          <h3>Complétalo en un minuto</h3>
+          <ol class="complete__steps small">
+            <li><a class="btn btn--small btn--secondary" href={webSearchUrl(d.ean, d.name)} target="_blank" rel="noopener"><Icon name="search" size={16} />Buscar este código en la web</a></li>
+            <li>Abre la ficha de una tienda que muestre los ingredientes y copia la lista.</li>
+            <li>Pégala en «Ingredientes (INCI)». Si tienes la caja, {isIOS() ? <>mantén pulsado el campo y elige <b>Escanear texto</b> para leerla con la cámara</> : 'también puedes escribirla desde el envase'}.</li>
+          </ol>
+          {missing && <p class="small muted">Si me lo mandas en el chat de Claude, lo añado al catálogo de afina skin.</p>}
+        </section>
+      )}
       {!d.inci.trim() && (
         <div class="ways ways--inline">
           {labelOk && <Way icon="label" title="Leer la etiqueta" sub="Fotos del envase" tone="know" onClick={() => labelIn.current?.click()} />}

@@ -29,7 +29,8 @@ export interface InventoryItem {
   status: 'en uso' | 'sin abrir' | 'terminado';
   example?: boolean;
   addedAt?: string;
-  source?: 'propio' | 'openbeautyfacts' | 'etiqueta' | 'tienda' | 'manual' | 'ejemplo';
+  source?: 'propio' | 'catalogo' | 'openbeautyfacts' | 'openproductsfacts' | 'openfoodfacts' | 'etiqueta' | 'tienda' | 'manual' | 'ejemplo';
+  sourceUrl?: string;
 }
 
 export interface RoutineStepRec { id: string; itemId: string; slot: Slot; days: Weekday[] }

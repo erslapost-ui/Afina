@@ -25,7 +25,7 @@ function pwa(): Plugin {
     transformIndexHtml: (html) => html.replace('</title>', '</title>' + PWA_HEAD),
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
-      const precache = ['./', './index.html', './manifest.webmanifest', './zxing_reader.wasm', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './privacidad.html', ...files.map((f) => './' + f)];
+      const precache = ['./', './index.html', './manifest.webmanifest', './zxing_reader.wasm', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.svg', './privacidad.html', './catalogo.json', ...files.map((f) => './' + f)];
       const version = new Date().toISOString();
       const sw = `// Generado en la compilación. Caché del armazón de la app para uso sin conexión.
 const CACHE = 'afina-${version}';
@@ -35,6 +35,10 @@ self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) =
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return; // Open Beauty Facts y demás: siempre red
+  if (new URL(req.url).pathname.endsWith('/catalogo.json')) { // el catálogo se actualiza: primero red, si no, copia guardada
+    e.respondWith(fetch(req).then((r) => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then((x) => x.put(req, c)); } return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put('./index.html', c)); return r; }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html'))));
     return;

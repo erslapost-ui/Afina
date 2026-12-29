@@ -69,3 +69,7 @@ En el móvil, abre la dirección y comprueba:
 - Revisión regulatoria de los textos (posicionamiento no sanitario) y de la política de privacidad.
 - Dominio propio, si se quiere (GitHub Pages lo admite).
 - Apps nativas con Capacitor: `npx cap add ios` / `npx cap add android` desde `app/` cuando toque.
+
+## 4. Añadir productos al catálogo (sin coste)
+
+El catálogo vive en `app/public/catalogo.json`. Cada producto lleva `ean`, `name`, `brand`, `inci` y, si se sabe, `sizeText`, `paoMonths`, `sourceUrl`, `sources` y `checkedAt`. Al subir un cambio a `main`, la web se publica de nuevo y la app lo descarga en la siguiente búsqueda (el catálogo se pide siempre primero a la red).

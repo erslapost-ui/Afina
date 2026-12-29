@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.9.1 · 29 de diciembre de 2026
+
+- Búsqueda en tres bases abiertas: Open Beauty Facts, Open Products Facts y Open Food Facts (sin coste).
+- Catálogo propio `app/public/catalogo.json`, publicado con la web y consultado antes que las bases abiertas. Primer producto: BYOMA Longevit-8 Peptide Serum (5061078391174).
+- Si un código no aparece: botón «Buscar este código en la web» y pasos para copiar la lista de ingredientes; en iPhone, aviso de «Escanear texto».
+- Avisos que distinguen sin conexión, vista previa sin internet y producto que aún no está en ninguna base.
+
 ## 0.9.0 · 26 de diciembre de 2026 · primera versión web
 
 - Nombre: afina skin.

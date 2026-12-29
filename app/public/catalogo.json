@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "note": "Catálogo de afina skin: productos comprobados a mano. Cada entrada indica de dónde salen sus datos.",
+  "products": [
+    {
+      "ean": "5061078391174",
+      "name": "Longevit-8 Peptide Serum (Firm & Renew)",
+      "brand": "BYOMA",
+      "sizeText": "40 ml",
+      "paoMonths": 12,
+      "inci": "Water, Dipropylene Glycol, Glycerin, Butylene Glycol, Tripropylene Glycol, Niacinamide, Polyglycerin-3, Acetyl Hexapeptide-8, Copper Tripeptide-1, 1,2-Hexanediol, Nicotinamide Mononucleotide, Ceramide NP, Palmitoyl Tripeptide-1, Tocopherol, Sodium DNA, Phytosphingosine, Palmitoyl Tetrapeptide-7, Oleic Acid, Stearic Acid, Glycereth-25 PCA Isostearate, Hydroxyacetophenone, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ethylhexylglycerin, Carbomer, Sodium Lactate, Xanthan Gum, Caprylic/Capric Triglyceride, Cholesterol, Polysorbate 20, Caprylyl Glycol, Trisodium Ethylenediamine Disuccinate, Hydrogenated Lecithin, Sorbitan Isostearate, Lactic Acid, Sodium Phytate, Caprylhydroxamic Acid",
+      "sourceUrl": "https://www.spacenk.com/us/skincare/treatment/serums/longevit-8-peptide-serum-MUK200068827.html",
+      "sources": [
+        "Código 5061078391174 y nombre: ficha de Space NK",
+        "Lista INCI: Skinsort (38 ingredientes); final de la lista coincide con la ficha de Ulta",
+        "12 meses tras abrir y texto «Firm & Renew»: etiqueta del envase (foto de la usuaria)"
+      ],
+      "checkedAt": "2026-12-29",
+      "updatedAt": "2026-12-29T12:00:00Z"
+    }
+  ]
+}

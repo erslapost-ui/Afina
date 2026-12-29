@@ -9,6 +9,7 @@ import { Actives, NeedCard, SlotScores, WhyScore } from './insight';
 import { ProductImage } from './picon';
 import { deletePhoto, putPhoto, toJpeg } from './photos';
 import { safeCompare } from './scoring';
+import { SOURCE_LABEL } from './products';
 import { addMonths, daysUntil, fmtDate, todayISO, uid, useByDate, type Category, type InventoryItem, type Pack } from './store';
 import { DayPicker, Sheet } from './ui';
 
@@ -122,7 +123,8 @@ export function Producto({ item: it, onBack }: { item: InventoryItem; onBack: ()
         <div class="seg">{(['en uso', 'sin abrir', 'terminado'] as const).map((st) => <button key={st} class={it.status === st ? 'is-on' : ''} aria-pressed={it.status === st} onClick={() => { upd({ status: st }); if (st === 'terminado' && recs.length) toast({ title: 'Terminado', sub: 'Sale de tu rutina hasta que lo reactives.', icon: 'jar' }); }}>{st[0].toUpperCase() + st.slice(1)}</button>)}</div>
         <label class="check"><input type="checkbox" checked={it.prescribed} onChange={(e) => upd({ prescribed: (e.target as HTMLInputElement).checked })} /><span>Me lo ha indicado un profesional <small class="muted">(queda fijo en la rutina y lo que choque con él no pasa de 3)</small></span></label>
         {it.storeUrl?.startsWith('https://') && <a class="linkbtn" href={it.storeUrl} target="_blank" rel="noopener"><Icon name="link" size={16} />Ver en {it.store ?? 'la tienda'}</a>}
-        {it.source === 'openbeautyfacts' && <p class="small muted">Datos de Open Beauty Facts (ODbL). Imagen CC BY-SA.</p>}
+        {['openbeautyfacts', 'openproductsfacts', 'openfoodfacts'].includes(it.source ?? '') && <p class="small muted">Datos de {SOURCE_LABEL[it.source!]} (ODbL). Imagen CC BY-SA.</p>}
+        {it.source === 'catalogo' && <p class="small muted">Datos del catálogo de afina skin{it.sourceUrl?.startsWith('https://') ? <>, comprobados en <a href={it.sourceUrl} target="_blank" rel="noopener">la ficha de origen</a></> : ''}.</p>}
       </section>
 
       <button class="btn btn--danger-ghost btn--block" onClick={remove}><Icon name="trash" size={18} />Eliminar del armario</button>

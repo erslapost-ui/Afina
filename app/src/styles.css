@@ -417,6 +417,9 @@ textarea { resize: vertical; line-height: 1.45; }
 .label-howto { display: flex; gap: 14px; align-items: flex-start; }
 .label-howto__art { width: 72px; height: 72px; flex: none; border-radius: 20px; display: grid; place-items: center; background: var(--accent-knowledge); color: var(--knowledge-text); }
 .label-howto ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.complete { background: var(--accent-soft); border-color: transparent; }
+.complete__steps { margin: 8px 0 4px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.complete__steps a.btn { text-decoration: none; color: inherit; }
 .review__head { display: flex; gap: 14px; align-items: center; }
 .review__img { position: relative; width: 112px; height: 112px; flex: none; border: 0; padding: 0; border-radius: 24px; overflow: visible; background: var(--sunk); }
 .review__img > img, .review__img > svg { width: 112px; height: 112px; border-radius: 24px; object-fit: cover; display: block; }
