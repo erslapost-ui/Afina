@@ -620,3 +620,7 @@ textarea { resize: vertical; line-height: 1.45; }
 .shelf-art--hello { max-width: 360px; margin: 8px auto 4px; }
 .logo { display: inline-block; vertical-align: middle; box-shadow: 0 4px 10px -4px rgba(80, 40, 60, .3); }
 .bubble { font-family: var(--font-editorial); font-weight: 400; }
+
+.importlist li { padding: 8px 0; border-top: 1px solid var(--border-subtle); display: flex; }
+.importlist li .grow { display: flex; flex-direction: column; }
+.importlist li.is-dup { opacity: .5; }

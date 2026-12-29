@@ -5,6 +5,7 @@ import logoImg from './assets/logo.webp';
  */
 const P: Record<string, string[]> = {
   ring: ['M11 4.1A8 8 0 0 0 11 19.9', 'M13 4.1A8 8 0 0 1 13 19.9'],
+  sunrise: ['M3.5 18.5h17', 'M7 18.5a5 5 0 0 1 10 0', 'M12 6v2.6', 'M5.4 10.9l1.8 1.5', 'M18.6 10.9l-1.8 1.5', 'M8.5 21h7'],
   jar: ['M7 6.5h10', 'M6.5 9.5h11v8a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3z', 'M8 3.5h8v3H8z'],
   plus: ['M12 5v14', 'M5 12h14'],
   user: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5'],
@@ -45,6 +46,7 @@ const P: Record<string, string[]> = {
 };
 /** Formas rellenas suaves que se pintan debajo del trazo. */
 const DUO: Record<string, string> = {
+  sunrise: 'M7 18.5a5 5 0 0 1 10 0z',
   jar: 'M6.5 9.5h11v8a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3z', sun: 'M12 16.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4z', moon: P.moon[0], shield: P.shield[0], heart: P.heart[0],
   bulb: P.bulb[1], spark: P.spark[0], umbrella: P.umbrella[0], drop: P.drop[0], label: P.label[0], camera: P.camera[0], flame: P.flame[0], compass: P.compass[0],
 };

@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.11.1 · 29 de diciembre de 2026
+
+- Icono de Hoy: amanecer en lugar del anillo.
+- Añadir → «Importar una lista»: añade varios productos de una vez (y su momento de rutina) desde una lista preparada en el chat.
+
 ## 0.11.0 · 29 de diciembre de 2026 · arte ilustrado
 
 - Ilustraciones generadas con Gemini (Google) y recortadas: Fina perlada (5 estados y 5 etapas), cielos de amanecer y de noche, tarro de cristal, balda con frascos e icono de la app.

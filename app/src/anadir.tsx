@@ -25,11 +25,11 @@ import { platform } from './platform';
 import { isValidEan, lookup, lookupErrorText, saveLocal, SOURCE_LABEL, webSearchUrl } from './products';
 import { isIOS } from './install';
 import { safeCompare } from './scoring';
-import { todayISO, uid, type InventoryItem } from './store';
+import { todayISO, uid, type AppState, type InventoryItem } from './store';
 
-export type AddStart = { kind: 'menu' | 'camera' | 'label' | 'paste' | 'code' };
+export type AddStart = { kind: 'menu' | 'camera' | 'label' | 'paste' | 'code' | 'import' };
 interface Draft { sourceUrl?: string; ean?: string; name: string; brand: string; inci: string; sizeText?: string; paoMonths?: number; expiresAt?: string; imageUrl?: string; photo?: string; source: InventoryItem['source']; store?: string; storeUrl?: string; warnings: string[]; example?: boolean }
-type View = { v: 'menu' } | { v: 'camera' } | { v: 'busy'; text: string } | { v: 'review'; d: Draft; note?: string; missing?: boolean } | { v: 'paste' } | { v: 'code' } | { v: 'label' } | { v: 'saved'; id: string; name: string };
+type View = { v: 'menu' } | { v: 'camera' } | { v: 'busy'; text: string } | { v: 'review'; d: Draft; note?: string; missing?: boolean } | { v: 'paste' } | { v: 'code' } | { v: 'label' } | { v: 'import' } | { v: 'saved'; id: string; name: string };
 
 const blank = (p: Partial<Draft> = {}): Draft => ({ name: '', brand: '', inci: '', source: 'manual', warnings: [], ...p });
 
@@ -81,6 +81,7 @@ export function Anadir({ start, onClose }: { start: AddStart; onClose: () => voi
               {labelOk && <Way icon="label" title="Leer la etiqueta" sub="Claude lee las fotos del envase" onClick={() => setView({ v: 'label' })} tone="know" />}
               <Way icon="paste" title="Pegar ingredientes" sub="O el texto de la ficha de una tienda" onClick={() => setView({ v: 'paste' })} />
               <Way icon="keyboard" title="Escribir el código" sub="Los números bajo las barras" onClick={() => setView({ v: 'code' })} />
+              <Way icon="upload" title="Importar una lista" sub="Varios productos de una vez" onClick={() => setView({ v: 'import' })} />
             </div>
             <input ref={codeFile} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onCodePhoto((e.target as HTMLInputElement).files?.[0])} />
             <DemoCodes onPick={(c) => { haptic('medium'); byCode(c); }} />
@@ -89,6 +90,7 @@ export function Anadir({ start, onClose }: { start: AddStart; onClose: () => voi
         {view.v === 'camera' && <Camera onCode={(c, photo) => byCode(c, photo)} onFail={(m) => { setCamErr(m); setView({ v: 'menu' }); }} onClose={() => setView({ v: 'menu' })} />}
         {view.v === 'busy' && <div class="busy" aria-live="polite"><Fina stage={2} mood="explorando" size={110} /><p>{view.text}</p><span class="dots" aria-hidden="true"><i /><i /><i /></span></div>}
         {view.v === 'code' && <CodeEntry onCode={byCode} />}
+        {view.v === 'import' && <ImportList onClose={onClose} />}
         {view.v === 'paste' && <Paste onDone={(d) => setView({ v: 'review', d })} />}
         {view.v === 'label' && <Label onDone={(d) => setView({ v: 'review', d })} />}
         {view.v === 'review' && <Review key={view.d.ean ?? 'x'} d0={view.d} note={view.note} missing={view.missing} labelOk={!!labelOk} onSaved={(id, name) => setView({ v: 'saved', id, name })} />}
@@ -351,6 +353,65 @@ function Saved({ id, name, again, onClose }: { id: string; name: string; again: 
         <button class="btn btn--secondary" onClick={() => { onClose(); openProduct(id); }}>Ver la ficha</button>
         <button class="btn btn--ghost" onClick={onClose}>Listo</button>
       </div>
+    </div>
+  );
+}
+
+// ---------- importar varios productos de una vez (lista preparada en el chat de Claude) ----------
+interface ImportRow { name: string; brand?: string; inci?: string; ean?: string; sizeText?: string; paoMonths?: number; slots?: Slot[]; status?: InventoryItem['status']; openedAt?: string; prescribed?: boolean }
+export function parseImport(text: string): { rows: ImportRow[]; error?: string } {
+  const t = text.trim();
+  if (!t) return { rows: [] };
+  try {
+    const j = JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1) || t);
+    const arr: any[] = Array.isArray(j) ? j : Array.isArray(j?.products) ? j.products : [];
+    const rows = arr.filter((x) => x && typeof x.name === 'string' && x.name.trim()).map((x) => ({
+      name: String(x.name).trim(), brand: x.brand ? String(x.brand).trim() : '', inci: x.inci ? String(x.inci).trim() : '',
+      ean: x.ean && isValidEan(String(x.ean)) ? String(x.ean) : undefined, sizeText: x.sizeText ? String(x.sizeText) : undefined,
+      paoMonths: Number(x.paoMonths) > 0 && Number(x.paoMonths) <= 60 ? Number(x.paoMonths) : undefined,
+      slots: Array.isArray(x.slots) ? (x.slots.filter((k: any) => k === 'AM' || k === 'PM') as Slot[]) : [],
+      status: ['en uso', 'sin abrir', 'terminado'].includes(x.status) ? x.status : undefined,
+      openedAt: typeof x.openedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.openedAt) ? x.openedAt : undefined,
+      prescribed: !!x.prescribed,
+    }));
+    return rows.length ? { rows } : { rows: [], error: 'La lista no tiene productos con nombre.' };
+  } catch { return { rows: [], error: 'No reconozco el formato. Pega la lista tal cual te la preparé, empezando por [ y terminando por ].' }; }
+}
+
+function ImportList({ onClose }: { onClose: () => void }) {
+  const { s, set, toast, go } = useApp();
+  const [t, setT] = useState('');
+  const { rows, error } = parseImport(t);
+  const key = (x: { name: string; brand?: string; ean?: string }) => x.ean || `${x.brand ?? ''}|${x.name}`.toLowerCase();
+  const have = new Set(s.inventory.filter((i) => i.status !== 'terminado').map(key));
+  const fresh = rows.filter((r) => !have.has(key(r)));
+  const add = () => {
+    const today = todayISO();
+    const items: InventoryItem[] = []; const recs: AppState['routine'] = [];
+    for (const r of fresh) {
+      const id = uid(); const cat = inferCategory(r.name, r.inci ?? '');
+      const inUse = (r.slots?.length ?? 0) > 0;
+      items.push({ id, name: r.name, brand: r.brand ?? '', inci: r.inci ?? '', ean: r.ean, sizeText: r.sizeText, paoMonths: r.paoMonths, prescribed: !!r.prescribed, status: r.status ?? (inUse ? 'en uso' : 'sin abrir'), openedAt: r.openedAt ?? (inUse ? today : undefined), category: cat, pack: inferPack(r.name, cat), addedAt: today, source: 'manual' });
+      for (const k of r.slots ?? []) recs.push({ id: uid(), itemId: id, slot: k, days: [] });
+      if (r.ean && r.inci) saveLocal({ ean: r.ean, name: r.name, brand: r.brand, inci: r.inci, sizeText: r.sizeText, paoMonths: r.paoMonths, source: 'propio', updatedAt: new Date().toISOString() });
+    }
+    set((x) => ({ ...x, examples: false, inventory: [...items, ...x.inventory.filter((i) => !x.examples || !i.example)], routine: [...x.routine.filter((r) => !x.examples || x.inventory.find((i) => i.id === r.itemId && !i.example)), ...recs] }));
+    haptic('success');
+    toast({ title: `${items.length} ${items.length === 1 ? 'producto añadido' : 'productos añadidos'}`, sub: recs.length ? `${recs.length} pasos en tu rutina` : undefined, icon: 'jar' });
+    onClose(); go('armario');
+  };
+  return (
+    <div class="stack">
+      <p>Pega aquí la lista de tus productos que te he preparado en el chat de Claude. Se añaden a tu armario y, si lo indica la lista, a tu mañana o tu noche.</p>
+      {s.examples && <p class="note small">Al importar se quitan los productos de ejemplo.</p>}
+      <textarea rows={8} value={t} onInput={(e) => setT((e.target as HTMLTextAreaElement).value)} placeholder='[{"name": "…", "brand": "…", "inci": "…"}]' aria-label="Lista de productos" />
+      {error && <p class="small bad" role="alert">{error}</p>}
+      {rows.length > 0 && (
+        <ul class="mini-list importlist">
+          {rows.map((r) => <li key={key(r)} class={have.has(key(r)) ? 'is-dup' : ''}><span class="grow"><b>{r.name}</b><small class="muted">{[r.brand, r.slots?.length ? r.slots.map((k) => (k === 'AM' ? 'mañana' : 'noche')).join(' y ') : 'sin rutina', r.inci ? 'con ingredientes' : 'sin ingredientes', have.has(key(r)) ? 'ya lo tienes' : ''].filter(Boolean).join(' · ')}</small></span></li>)}
+        </ul>
+      )}
+      <button class="btn btn--primary btn--block" disabled={!fresh.length} onClick={add}>{fresh.length ? `Añadir ${fresh.length} ${fresh.length === 1 ? 'producto' : 'productos'}` : 'Añadir'}</button>
     </div>
   );
 }

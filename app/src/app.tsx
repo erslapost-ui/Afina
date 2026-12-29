@@ -92,7 +92,7 @@ export function App() {
     );
   }
 
-  const tabs: [Tab, string, IconName][] = [['hoy', 'Hoy', 'ring'], ['armario', 'Armario', 'jar'], ['progreso', 'Progreso', 'spark'], ['perfil', 'Perfil', 'user']];
+  const tabs: [Tab, string, IconName][] = [['hoy', 'Hoy', 'sunrise'], ['armario', 'Armario', 'jar'], ['progreso', 'Progreso', 'spark'], ['perfil', 'Perfil', 'user']];
   const item = prod ? s.inventory.find((i) => i.id === prod) : null;
   return (
     <C.Provider value={ctx}>
